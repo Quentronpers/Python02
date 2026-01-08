@@ -5,7 +5,7 @@ def check_temperature(temp_str):
     except ValueError:
         return f"Error: {temp_str} is not a valid number\n"
     else:
-        if 0 < temp_int < 40:
+        if 0 <= temp_int <= 40:
             return f"Temperature {temp_int}°C is perfect for plants!\n"
         elif temp_int < 0:
             return f"Error: {temp_int}°C is too cold for plants (min 0°C)\n"
