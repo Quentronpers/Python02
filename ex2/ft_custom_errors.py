@@ -27,7 +27,7 @@ def test_error_types():
         garden_operations("plant")
     except PlantError as error:
         print(f"Caught PlantError: {error}\n")
-        print("Testing WaterError...")
+    print("Testing WaterError...")
     try:
         garden_operations("water")
     except WaterError as error:

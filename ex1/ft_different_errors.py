@@ -20,17 +20,17 @@ def test_error_types():
         garden_operations("not int")
     except ValueError as error:
         print(f"Caught ValueError: '{error}'\n")
-        print("Testing ZeroDivisionError...")
+    print("Testing ZeroDivisionError...")
     try:
         garden_operations("zero")
     except ZeroDivisionError as error:
         print(f"Caught ZeroDivisionError: '{error}'\n")
-        print("Testing FileNotFoundError...")
+    print("Testing FileNotFoundError...")
     try:
         garden_operations("missing")
     except FileNotFoundError as error:
         print(f"Caught FileNotFoundError: No such file '{error}'\n")
-        print("Testing KeyError...")
+    print("Testing KeyError...")
     try:
         garden_operations("key")
     except KeyError as error:
