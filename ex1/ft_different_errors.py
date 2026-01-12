@@ -45,4 +45,9 @@ def test_error_types():
     print("All error types tested successfully!")
 
 
-test_error_types()
+def main():
+    test_error_types()
+
+
+if __name__ == "__main__":
+    main()

@@ -24,4 +24,9 @@ def test_watering_system():
     print("\nCleanup always happens, even with errors!")
 
 
-test_watering_system()
+def main():
+    test_watering_system()
+
+
+if __name__ == "__main__":
+    main()

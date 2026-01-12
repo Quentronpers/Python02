@@ -43,4 +43,9 @@ def test_plant_checks():
     print("All error raising tests completed!")
 
 
-test_plant_checks()
+def main():
+    test_plant_checks()
+
+
+if __name__ == "__main__":
+    main()

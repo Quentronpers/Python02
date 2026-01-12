@@ -42,4 +42,9 @@ def test_error_types():
     print("\nAll custom error types work correctly!")
 
 
-test_error_types()
+def main():
+    test_error_types()
+
+
+if __name__ == "__main__":
+    main()
