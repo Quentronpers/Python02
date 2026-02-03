@@ -1,5 +1,5 @@
 
-def garden_operations(action):
+def garden_operations(action: str) -> None:
     if action == "not int":
         int("abc")
     elif action == "zero":
@@ -13,7 +13,7 @@ def garden_operations(action):
         return
 
 
-def test_error_types():
+def test_error_types() -> None:
     print("=== Garden Error Types Demo ===\n")
     print("Testing ValueError...")
     try:
@@ -45,7 +45,7 @@ def test_error_types():
     print("All error types tested successfully!")
 
 
-def main():
+def main() -> None:
     test_error_types()
 
 

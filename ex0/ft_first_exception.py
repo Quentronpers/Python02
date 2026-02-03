@@ -1,5 +1,5 @@
 
-def check_temperature(temp_str):
+def check_temperature(temp_str: str) -> str:
     try:
         temp_int = int(temp_str)
     except ValueError:
@@ -13,7 +13,7 @@ def check_temperature(temp_str):
             return f"Error: {temp_int}°C is too hot for plants (max 40°C)\n"
 
 
-def test_temperature_input():
+def test_temperature_input() -> None:
     print("=== Garden Temperature Checker ===\n")
     test_table = ["25", "abc", "100", "-50"]
     for temp in test_table:
@@ -22,7 +22,7 @@ def test_temperature_input():
     print("All tests completed - program didn't crash!")
 
 
-def main():
+def main() -> None:
     test_temperature_input()
 
 

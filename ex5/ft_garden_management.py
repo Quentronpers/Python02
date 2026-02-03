@@ -12,16 +12,16 @@ class WaterError(GardenError):
 
 
 class GardenManager:
-    def __init__(self):
-        self.plants = []
+    def __init__(self) -> None:
+        self.plants: list[str] = []
 
-    def add_plant(self, plant_name):
+    def add_plant(self, plant_name: str) -> None:
         if not plant_name:
-            raise ValueError("Plant name cannot be empty!")
+            raise PlantError("Plant name cannot be empty!")
         self.plants.append(plant_name)
         print(f"Added {plant_name} successfully")
 
-    def water_plants(self):
+    def water_plants(self) -> None:
         print("Opening watering system")
         try:
             for plant in self.plants:
@@ -31,27 +31,28 @@ class GardenManager:
         finally:
             print("Closing watering system (cleanup)")
 
-    def check_plant_health(self, plant_name, water_level, sunlight_hours):
+    def check_plant_health(self, plant_name: str, water_level: int,
+                           sunlight_hours: int) -> None:
         if int(water_level) > 10:
-            raise ValueError(f"Water level {water_level} is too high (max 10)")
+            raise WaterError(f"Water level {water_level} is too high (max 10)")
         elif int(water_level) < 1:
-            raise ValueError(f"Water level {water_level} is too low (min 1)")
+            raise WaterError(f"Water level {water_level} is too low (min 1)")
         elif int(sunlight_hours) > 12:
-            raise ValueError(f"Sunlight hours {sunlight_hours} "
+            raise PlantError(f"Sunlight hours {sunlight_hours} "
                              "is too high (max 12)")
         elif int(sunlight_hours) < 2:
-            raise ValueError(f"Sunlight hours {sunlight_hours} "
+            raise PlantError(f"Sunlight hours {sunlight_hours} "
                              "is too low (min 2)")
         else:
             print(f"{plant_name}: healthy (water: {water_level}, "
                   f"sun: {sunlight_hours})")
 
-    def verify_tank_level(self, level):
+    def verify_tank_level(self, level: int) -> None:
         if level < 10:
             raise WaterError("Not enough water in tank")
 
 
-def test_garden_management():
+def test_garden_management() -> None:
     manager = GardenManager()
     print("=== Garden Management System ===\n")
     print("Adding plants to garden...")
@@ -59,7 +60,7 @@ def test_garden_management():
     for plant in plants_to_add:
         try:
             manager.add_plant(plant)
-        except ValueError as e:
+        except PlantError as e:
             print(f"Error adding plant: {e}")
     print("")
     print("Watering plants...")
@@ -68,11 +69,11 @@ def test_garden_management():
     print("Checking plant health...")
     try:
         manager.check_plant_health("tomato", 5, 8)
-    except ValueError as e:
+    except GardenError as e:
         print(f"Error checking tomato: {e}")
     try:
         manager.check_plant_health("lettuce", 15, 5)
-    except ValueError as e:
+    except GardenError as e:
         print(f"Error checking lettuce: {e}")
     print("")
     print("Testing error recovery...")
@@ -84,7 +85,7 @@ def test_garden_management():
     print("\nGarden management system test complete!")
 
 
-def main():
+def main() -> None:
     test_garden_management()
 
 

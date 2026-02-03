@@ -11,7 +11,7 @@ class WaterError(GardenError):
     pass
 
 
-def garden_operations(action):
+def garden_operations(action: str) -> None:
     if action == "plant":
         raise PlantError("The tomato plant is wilting!")
     elif action == "water":
@@ -20,7 +20,7 @@ def garden_operations(action):
         return
 
 
-def test_error_types():
+def test_error_types() -> None:
     print("=== Custom Garden Error Types Demo ===\n")
     print("Testing PlantError...")
     try:
@@ -42,7 +42,7 @@ def test_error_types():
     print("\nAll custom error types work correctly!")
 
 
-def main():
+def main() -> None:
     test_error_types()
 
 
