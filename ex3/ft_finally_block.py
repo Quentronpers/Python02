@@ -1,5 +1,15 @@
 
 def water_plants(plant_list: list) -> None:
+    """
+    Simulates a watering system that must always be closed properly.
+
+    Iterates through a list of plants. If a plant is not in the allowed
+    dictionary, a KeyError is caught. The 'finally' block ensures the
+    watering system closes regardless of errors.
+
+    Args:
+        plant_list (list): A list of plant names to water.
+    """
     allowed_plant = {"tomato": True, "lettuce": True, "carrots": True}
     print("Opening watering system")
     try:
@@ -13,6 +23,12 @@ def water_plants(plant_list: list) -> None:
 
 
 def test_watering_system() -> None:
+    """
+    Tests the watering system's cleanup capabilities.
+
+    Runs a successful watering cycle and a failed one to demonstrate
+    that the 'finally' block executes in both cases.
+    """
     print("=== Garden Watering System ===\n")
     print("Testing normal watering...")
     plant_list = ["tomato", "lettuce", "carrots"]

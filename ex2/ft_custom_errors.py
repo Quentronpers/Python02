@@ -1,17 +1,30 @@
 
 class GardenError(Exception):
+    """Base class for all garden-related exceptions."""
     pass
 
 
 class PlantError(GardenError):
+    """Exception raised for issues related to plants (e.g., wilting)."""
     pass
 
 
 class WaterError(GardenError):
+    """Exception raised for issues related to water (e.g., empty tank)."""
     pass
 
 
 def garden_operations(action: str) -> None:
+    """
+    Performs garden operations that may raise custom exceptions.
+
+    Args:
+        action (str): The operation to perform ('plant' or 'water').
+
+    Raises:
+        PlantError: If action is 'plant'.
+        WaterError: If action is 'water'.
+    """
     if action == "plant":
         raise PlantError("The tomato plant is wilting!")
     elif action == "water":
@@ -21,6 +34,12 @@ def garden_operations(action: str) -> None:
 
 
 def test_error_types() -> None:
+    """
+    Tests the implementation and catching of custom exception types.
+
+    Demonstrates inheritance by catching specific errors (PlantError)
+    and general errors (GardenError).
+    """
     print("=== Custom Garden Error Types Demo ===\n")
     print("Testing PlantError...")
     try:

@@ -1,5 +1,18 @@
 
 def check_temperature(temp_str: str) -> str:
+    """
+    Validates a temperature input for the garden.
+
+    Converts the input string to an integer and checks if it falls within
+    the safe range for plants (0°C to 40°C).
+
+    Args:
+        temp_str (str): The temperature input as a string.
+
+    Returns:
+        str: A success message if valid, or an error message if invalid
+             (non-numeric or out of bounds).
+    """
     try:
         temp_int = int(temp_str)
     except ValueError:
@@ -14,6 +27,12 @@ def check_temperature(temp_str: str) -> str:
 
 
 def test_temperature_input() -> None:
+    """
+    Runs test scenarios for the temperature checker.
+
+    Tests valid numbers, non-numeric strings, and extreme values to ensure
+    the program handles all inputs gracefully without crashing.
+    """
     print("=== Garden Temperature Checker ===\n")
     test_table = ["25", "abc", "100", "-50"]
     for temp in test_table:

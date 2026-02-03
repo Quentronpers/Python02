@@ -1,5 +1,17 @@
 
 def garden_operations(action: str) -> None:
+    """
+    Simulates various garden operations that trigger specific errors.
+
+    Args:
+        action (str): The name of the operation to perform.
+
+    Raises:
+        ValueError: If action is "not int" (invalid conversion).
+        ZeroDivisionError: If action is "zero" (division by zero).
+        FileNotFoundError: If action is "missing" (file doesn't exist).
+        KeyError: If action is "key" (missing dictionary key).
+    """
     if action == "not int":
         int("abc")
     elif action == "zero":
@@ -14,6 +26,13 @@ def garden_operations(action: str) -> None:
 
 
 def test_error_types() -> None:
+    """
+    Demonstrates handling of different built-in Python exceptions.
+
+    Runs scenarios to catch ValueError, ZeroDivisionError, FileNotFoundError,
+    and KeyError individually, and then demonstrates catching multiple
+    errors in a single block.
+    """
     print("=== Garden Error Types Demo ===\n")
     print("Testing ValueError...")
     try:

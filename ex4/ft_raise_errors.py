@@ -1,6 +1,23 @@
 
 def check_plant_health(plant_name: str, water_level: int,
                        sunlight_hours: int) -> str:
+    """
+    Validates the environmental conditions for a specific plant.
+
+    Checks if the plant name is valid, if water level is between 1-10,
+    and if sunlight is between 2-12 hours.
+
+    Args:
+        plant_name (str): The name of the plant.
+        water_level (int): The current water level (1-10).
+        sunlight_hours (int): The daily sunlight hours (2-12).
+
+    Returns:
+        str: A message confirming the plant is healthy.
+
+    Raises:
+        ValueError: If the name is empty or levels are out of bounds.
+    """
     if not str(plant_name):
         raise ValueError("Plant name cannot be empty!")
     elif int(water_level) > 10:
@@ -18,6 +35,12 @@ def check_plant_health(plant_name: str, water_level: int,
 
 
 def test_plant_checks() -> None:
+    """
+    Tests the validation logic of check_plant_health.
+
+    Verifies that valid inputs return success and invalid inputs (empty name,
+    extreme water/sun levels) raise the expected ValueErrors.
+    """
     print("=== Garden Plant Health Checker ===\n")
     print("Testing good values...")
     try:
