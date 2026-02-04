@@ -61,9 +61,5 @@ def test_error_types() -> None:
     print("\nAll custom error types work correctly!")
 
 
-def main() -> None:
-    test_error_types()
-
-
 if __name__ == "__main__":
-    main()
+    test_error_types()

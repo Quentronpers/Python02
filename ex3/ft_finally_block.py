@@ -40,9 +40,5 @@ def test_watering_system() -> None:
     print("\nCleanup always happens, even with errors!")
 
 
-def main() -> None:
-    test_watering_system()
-
-
 if __name__ == "__main__":
-    main()
+    test_watering_system()

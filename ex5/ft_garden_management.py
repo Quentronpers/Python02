@@ -138,9 +138,5 @@ def test_garden_management() -> None:
     print("\nGarden management system test complete!")
 
 
-def main() -> None:
-    test_garden_management()
-
-
 if __name__ == "__main__":
-    main()
+    test_garden_management()

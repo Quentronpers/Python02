@@ -67,9 +67,5 @@ def test_plant_checks() -> None:
     print("All error raising tests completed!")
 
 
-def main() -> None:
-    test_plant_checks()
-
-
 if __name__ == "__main__":
-    main()
+    test_plant_checks()
